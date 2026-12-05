@@ -106,54 +106,62 @@ Bump `VERSION` at the top of `sw.js` if you ever need to force a clean cache.
 
 ---
 
+## What it does
+
+- **Pantry** — grouped by category or location. Tap the stock pill to cycle
+  Good → Low → Out. Out items go straight onto the shopping list. Search
+  doubles as quick-add ("500g beef mince" + Enter files it under Meat).
+- **Shopping list** — type "2 milk" or "eggs x12". Grouped by aisle. Tick
+  things off, tap **Done shopping**, and everything ticked goes back into the
+  pantry at full stock with its usual quantity. Low-stock and meal-plan
+  suggestions appear at the top.
+- **Recipes & Bar** — each knows what you have. **Cooked / Made it**
+  subtracts what you used with real units (2kg − 320g = 1.68kg) and puts
+  anything that runs out on the list. Cooking mode has step timers and keeps
+  the screen on.
+- **Meal planner** — breakfast/lunch/dinner per day, leftovers, copy last
+  week, add what the week needs to the list.
+- **Undo** on every change, and the phone's Back button closes sheets.
+
+One matching engine decides whether a pantry item satisfies an ingredient
+(synonyms, plurals, "egg" ≠ "eggplant", "rice" ≠ "rice bran oil").
+
+---
+
 ## How your data is stored
 
 All data is local to the device. Nothing is uploaded.
 
-- **IndexedDB** is the system of record. It has far more room than
-  `localStorage` and the app asks the OS to mark it persistent so it is not
-  evicted when storage runs low.
-- **localStorage** is kept as a synchronous mirror purely so the app paints
-  instantly on launch instead of waiting for an async read. A second copy
-  under a `_bak` key allows recovery from a corrupt write.
-- Writes are debounced (250 ms) and flushed on `pagehide`,
-  `beforeunload` and `visibilitychange`, because iOS and Android freeze and
-  then kill backgrounded apps without warning.
-- On boot the app compares the two stores and adopts whichever is newer.
+- **IndexedDB** is the system of record; **localStorage** is a synchronous
+  mirror (plus a `_bak` copy) so the app paints instantly. On boot the newer
+  of the two wins. The meal plan is part of the same record.
+- Writes are debounced (200 ms) and flushed on `pagehide` /
+  `visibilitychange`, because phones kill backgrounded apps without warning.
+- Storage keys are unchanged from v1, so existing data loads as-is and is
+  validated and repaired on load (bad ids, dangling links, old formats).
+- If both stores fail you get a persistent warning rather than silent loss.
 
-If both stores fail you get a persistent warning bar rather than silent data
-loss. A full `localStorage` alone is survivable and deliberately does **not**
-raise an alarm.
+## Backup, import & export
 
-**Export a backup** from the Backup button in the header before any risky
-change. That file is the only copy that outlives the device.
+Menu → **Backup, import & export**:
 
----
+- **Download backup** (.json) — everything. Older builds can restore it too.
+- **Import** a backup (merge into what you have, or replace everything),
+  a spreadsheet (.csv — flexible column names, unknown categories are
+  created), or a plain list (.txt). Every import shows a preview and can be
+  undone.
+- **Export** the pantry as CSV, the shopping list as text, or recipes as text.
 
-## Smart categorisation
-
-Items are filed automatically using a classifier tuned for Coles, Woolworths
-and ALDI product naming. It strips own-brand prefixes and pack sizes, so
-`Coles Free Range Eggs 12 Pack` and `Eggs` land in the same place, and the
-longest matching keyword wins so `ice cream` beats `cream`.
-
-The guess fills in the category and storage location as you type, and stops
-the moment you pick a category yourself.
-
-To tidy up items that were filed before this existed: **Categories →
-Auto-sort**. It previews what it would change before you commit, and there is
-an Undo afterwards.
-
-Three categories exist to give the classifier somewhere sensible to put
-things: **Frozen**, **Snacks & Sweets** and **Household**. Delete any you
-don't want.
+Inside the Android APK, files are handed to the system share sheet via the
+`@capacitor/filesystem` and `@capacitor/share` plugins (browser downloads
+don't work in a WebView), falling back to the clipboard.
 
 ---
 
 ## Firebase
 
-The share / Kami Notes feature uses a Firebase Realtime Database to pass
-payloads between devices. The config in `index.html` is a public client
+Recipe/cocktail share links are shortened through a Firebase Realtime
+Database (the kamiurl shortener). The SDK is only loaded when you share. The config in `index.html` is a public client
 config, which is normal — it is not a secret.
 
 **Your database rules are the only access control.** Since this repo and the

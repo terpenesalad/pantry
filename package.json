@@ -1,6 +1,6 @@
 {
   "name": "pantry",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Home food catalogue — pantry, shopping list, recipes and bar",
   "scripts": {
@@ -13,6 +13,8 @@
   },
   "dependencies": {
     "@capacitor/android": "^8.5.2",
-    "@capacitor/core": "^8.5.2"
+    "@capacitor/core": "^8.5.2",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/share": "^8.0.3"
   }
 }
