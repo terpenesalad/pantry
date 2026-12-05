@@ -731,9 +731,9 @@ body.sheet-open .toast { bottom:calc(var(--safe-bottom) + 96px); }
       <button class="s-clear" data-act="clear-search" data-target="recipeSearch" aria-label="Clear search">✕</button>
     </div>
     <div class="tool-row">
-      <button class="tool-btn gold" data-act="planner-open">📅 Meal planner</button>
-      <button class="tool-btn" data-act="timer-open" id="timerToolBtn">⏱ Timer</button>
-      <button class="tool-btn" data-act="convert-open">⇄ Convert</button>
+      <button class="tool-btn gold" data-act="planner-open">Meal planner</button>
+      <button class="tool-btn" data-act="timer-open" id="timerToolBtn">Timer</button>
+      <button class="tool-btn" data-act="convert-open">Convert</button>
     </div>
   </header>
   <div class="content" id="recipesBody"></div>
@@ -768,7 +768,7 @@ body.sheet-open .toast { bottom:calc(var(--safe-bottom) + 96px); }
   <button class="nav-tab" data-act="tab" data-tab="bar" id="nav-bar"><svg><use href="#i-bar"/></svg>BAR</button>
 </nav>
 
-<button class="float-timer hidden" id="floatTimer" data-act="timer-open" aria-label="Open timer">⏱ <span id="floatTimerText">00:00</span></button>
+<button class="float-timer hidden" id="floatTimer" data-act="timer-open" aria-label="Open timer">Timer <span id="floatTimerText">00:00</span></button>
 <div id="sheets"></div>
 <div class="toast no-btn" id="toast" role="status" aria-live="polite"><span class="t-msg" id="toastMsg"></span><button id="toastBtn">Undo</button></div>
 <input type="file" id="fileInput" class="hidden" aria-hidden="true">
@@ -1209,7 +1209,7 @@ var MELBOURNE_SEASONS = {
 // ═══════════════════════════════════════════════════════════════════
 // CORE UTILITIES
 // ═══════════════════════════════════════════════════════════════════
-var APP_VERSION = '2.0.0';
+var APP_VERSION = '2.0.1';
 var LOCATIONS = ['Fridge', 'Freezer', 'Pantry', 'Spice Rack', 'Counter', 'Cellar', 'Bar', 'Other'];
 var STOCK_LABEL = { good: 'Good', low: 'Low', out: 'Out' };
 var STOCK_LONG = { good: 'In stock', low: 'Running low', out: 'Out' };
@@ -3156,7 +3156,7 @@ function renderPantry() {
   var body = byId('pantryBody');
 
   if (!S.items.length && !q) {
-    body.innerHTML = todayBannerHtml() + '<div class="empty"><div class="e-ico">🥫</div><div class="e-t">Your pantry is empty</div>' +
+    body.innerHTML = todayBannerHtml() + '<div class="empty"><div class="e-t">Your pantry is empty</div>' +
       '<p>Add what you have on hand. Everything else — shopping list, recipes, meal plans — works from this.</p>' +
       '<div class="e-actions"><button class="btn primary sm" data-act="item-add">+ Add item</button><button class="btn sm" data-act="bulk-open" data-target="pantry">Paste a list</button>' +
       '<button class="btn sm" data-act="open-data">Import backup</button></div></div>';
@@ -3204,7 +3204,7 @@ function renderPantry() {
         (f === key ? ' style="background:' + esc(c.color) + ';border-color:' + esc(c.color) + ';color:#000"' : '') + '><span class="cdot" style="background:' + esc(c.color) + '"></span>' + esc(c.name) + ' <span class="n">' + (counts[c.id] || 0) + '</span></button>';
     });
   }
-  chips += '<button class="chip ghost" data-act="pantry-group">⇅ ' + (UI.pantryGroup === 'location' ? 'By location' : 'By category') + '</button>';
+  chips += '<button class="chip ghost" data-act="pantry-group">Group: ' + (UI.pantryGroup === 'location' ? 'Location' : 'Category') + '</button>';
   chips += '</div>';
   html += chips;
 
@@ -3223,7 +3223,7 @@ function renderPantry() {
       '<button class="btn sm primary" data-act="item-quick-add">+ Add</button><button class="btn sm" data-act="item-add-from-search">Details</button></div>';
   }
   if (!list.length) {
-    html += '<div class="empty"><div class="e-ico">🔍</div><div class="e-t">' + (q ? 'No matches' : 'Nothing here') + '</div><p>' +
+    html += '<div class="empty"><div class="e-t">' + (q ? 'No matches' : 'Nothing here') + '</div><p>' +
       (q ? 'Nothing in your pantry matches “' + esc(qRaw) + '”.' : f === 'soon' ? 'Nothing expiring in the next week. Nice.' : f === 'low' ? 'Everything is well stocked.' : 'No items in this group yet.') + '</p>' +
       (f !== 'all' ? '<div class="e-actions"><button class="btn sm" data-act="pantry-filter" data-f="all">Show all</button></div>' : '') + '</div>';
     body.innerHTML = html;
@@ -3378,7 +3378,7 @@ function renderShop() {
   var maybe = S.shopList.filter(function (s) { return s.maybe && !s.checked; });
   var est = 0;
   todo.forEach(function (e) { est += (estimatePrice(e.name) || 0) * e.qty; });
-  byId('shopSub').textContent = todo.length ? (plural(todo.length, 'item') + ' to buy' + (est ? ' · ≈ ' + money(est) : '')) : (done.length ? 'All ticked off ✓' : 'Your weekly haul');
+  byId('shopSub').textContent = todo.length ? (plural(todo.length, 'item') + ' to buy' + (est ? ' · ≈ ' + money(est) : '')) : (done.length ? 'All ticked off' : 'Your weekly haul');
   var total = active.length;
   var tickN = active.filter(function (s) { return s.checked; }).length;
   byId('shopProgress').innerHTML = total ? '<div class="progress"><div style="width:' + Math.round(tickN / total * 100) + '%"></div></div>' +
@@ -3403,7 +3403,7 @@ function renderShop() {
   }
 
   if (!S.shopList.length) {
-    html += '<div class="empty"><div class="e-ico">🛒</div><div class="e-t">Nothing on the list</div>' +
+    html += '<div class="empty"><div class="e-t">Nothing on the list</div>' +
       '<p>Type above to add something. Items you mark <b>Out</b> in the pantry show up here automatically, and anything you tick goes back into the pantry when you’re done.</p>' +
       '<div class="e-actions"><button class="btn sm" data-act="shop-from-pantry">Pick from pantry</button><button class="btn sm" data-act="bulk-open" data-target="shop">Paste a list</button></div></div>';
   } else {
@@ -3495,7 +3495,7 @@ function shopListText() {
   var todo = S.shopList.filter(function (s) { return !s.checked && !s.maybe; });
   var maybe = S.shopList.filter(function (s) { return !s.checked && s.maybe; });
   var d = new Date();
-  var lines = ['🛒 Shopping list — ' + ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS_SHORT[d.getMonth()], ''];
+  var lines = ['Shopping list — ' + ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS_SHORT[d.getMonth()], ''];
   var byCat = {};
   todo.forEach(function (e) { var c = shopCategory(e); (byCat[c] = byCat[c] || []).push(e); });
   S.categories.map(function (c) { return c.id; }).concat(Object.keys(byCat)).filter(function (c, i, a) { return a.indexOf(c) === i; }).forEach(function (c) {
@@ -3540,7 +3540,7 @@ function dishTags(d, kind) {
 }
 function dishCardHtml(d, kind) {
   var av = availability(d);
-  var badge = !av.total ? '' : av.ready ? '<span class="badge ok">✓ Ready</span>' : '<span class="badge miss">' + av.missing.length + ' missing</span>';
+  var badge = !av.total ? '' : av.ready ? '<span class="badge ok">Ready</span>' : '<span class="badge miss">' + av.missing.length + ' missing</span>';
   var status = !av.total ? '' : av.ready
     ? '<div class="status ok">' + (kind === 'cocktail' ? 'Fully stocked — ready to pour' : 'Everything’s in the pantry') + (av.low.length ? ' · ' + av.low.length + ' running low' : '') + '</div>'
     : '<div class="status miss">Missing: ' + esc(av.missing.slice(0, 3).join(', ')) + (av.missing.length > 3 ? ' +' + (av.missing.length - 3) + ' more' : '') + '</div>';
@@ -3549,10 +3549,10 @@ function dishCardHtml(d, kind) {
   var acts = kind === 'cocktail'
     ? '<button class="gold" data-act="cocktail-open" data-id="' + d.id + '">View</button>' +
       '<button data-act="dish-list" data-kind="cocktail" data-id="' + d.id + '"' + (av.ready ? ' disabled' : '') + '>+ List</button>' +
-      '<button class="green" data-act="dish-made" data-kind="cocktail" data-id="' + d.id + '">✓ Made it</button>'
-    : '<button class="gold" data-act="recipe-cook" data-id="' + d.id + '">🍳 Cook</button>' +
+      '<button class="green" data-act="dish-made" data-kind="cocktail" data-id="' + d.id + '">Made it</button>'
+    : '<button class="gold" data-act="recipe-cook" data-id="' + d.id + '">Cook</button>' +
       '<button data-act="dish-list" data-kind="recipe" data-id="' + d.id + '"' + (av.ready ? ' disabled' : '') + '>+ List</button>' +
-      '<button class="green" data-act="dish-made" data-kind="recipe" data-id="' + d.id + '">✓ Cooked</button>';
+      '<button class="green" data-act="dish-made" data-kind="recipe" data-id="' + d.id + '">Cooked</button>';
   return '<article class="card">' +
     '<div class="card-body" data-act="' + openAct + '" data-id="' + d.id + '">' +
       '<div class="card-title-row"><h3>' + esc(d.name) + '</h3>' + badge + '</div>' +
@@ -3584,7 +3584,7 @@ function renderRecipes() {
   updateTimerUi();
   var body = byId('recipesBody');
   if (!S.recipes.length) {
-    body.innerHTML = '<div class="empty"><div class="e-ico">📖</div><div class="e-t">No recipes yet</div><p>Add your favourites and Pantry will tell you what you can cook with what you have.</p>' +
+    body.innerHTML = '<div class="empty"><div class="e-t">No recipes yet</div><p>Add your favourites and Pantry will tell you what you can cook with what you have.</p>' +
       '<div class="e-actions"><button class="btn primary sm" data-act="recipe-new">+ New recipe</button></div></div>';
     return;
   }
@@ -3593,8 +3593,8 @@ function renderRecipes() {
   if (f !== 'all' && f !== 'ready' && f !== 'season' && cuisines.indexOf(f) === -1) f = UI.recipeFilter = 'all';
   var html = '<div class="chips">' +
     '<button class="chip' + (f === 'all' ? ' active' : '') + '" data-act="recipe-filter" data-f="all">All</button>' +
-    '<button class="chip green' + (f === 'ready' ? ' active' : '') + '" data-act="recipe-filter" data-f="ready">✓ Ready <span class="n">' + ready + '</span></button>' +
-    '<button class="chip green' + (f === 'season' ? ' active' : '') + '" data-act="recipe-filter" data-f="season">🌿 In season</button>' +
+    '<button class="chip green' + (f === 'ready' ? ' active' : '') + '" data-act="recipe-filter" data-f="ready">Ready <span class="n">' + ready + '</span></button>' +
+    '<button class="chip green' + (f === 'season' ? ' active' : '') + '" data-act="recipe-filter" data-f="season">In season</button>' +
     cuisines.map(function (c) { return '<button class="chip' + (f === c ? ' active' : '') + '" data-act="recipe-filter" data-f="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>';
   var types = MEAL_TYPES.filter(function (t) { return S.recipes.some(function (r) { return r.mealType === t; }); });
   html += '<div class="chips">' +
@@ -3620,7 +3620,7 @@ function renderRecipes() {
       return '<option value="' + o[0] + '"' + (UI.recipeSort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
     }).join('') + '</select></label></div>';
   if (!list.length) {
-    html += '<div class="empty"><div class="e-ico">🍽</div><div class="e-t">No matches</div><p>' +
+    html += '<div class="empty"><div class="e-t">No matches</div><p>' +
       (f === 'season' ? 'None of your recipes use ' + MELBOURNE_SEASONS.monthNames[new Date().getMonth()] + '’s produce yet — try ' + esc(MELBOURNE_SEASONS.produce[new Date().getMonth()].veg.slice(0, 4).join(', ')) + '.' : 'Try a different search or filter.') +
       '</p><div class="e-actions"><button class="btn sm" data-act="recipe-reset-filters">Clear filters</button></div></div>';
   } else html += list.map(function (r) { return dishCardHtml(r, 'recipe'); }).join('');
@@ -3644,7 +3644,7 @@ function renderBar() {
   byId('barSub').textContent = S.cocktails.length ? plural(S.cocktails.length, 'cocktail') + ' · ' + ready + ' ready to pour' : 'Cocktail book';
   var body = byId('barBody');
   if (!S.cocktails.length) {
-    body.innerHTML = '<div class="empty"><div class="e-ico">🍸</div><div class="e-t">The bar is empty</div><p>Add your go-to drinks. Spirits in your pantry count towards what you can make.</p>' +
+    body.innerHTML = '<div class="empty"><div class="e-t">The bar is empty</div><p>Add your go-to drinks. Spirits in your pantry count towards what you can make.</p>' +
       '<div class="e-actions"><button class="btn primary sm" data-act="cocktail-new">+ New cocktail</button></div></div>';
     return;
   }
@@ -3652,7 +3652,7 @@ function renderBar() {
   var styles = uniq(S.cocktails.map(function (c) { return (c.style || '').trim(); }).filter(Boolean)).sort();
   if (f !== 'all' && f !== 'ready' && styles.indexOf(f) === -1) f = UI.barFilter = 'all';
   var html = '<div class="chips"><button class="chip' + (f === 'all' ? ' active' : '') + '" data-act="bar-filter" data-f="all">All</button>' +
-    '<button class="chip green' + (f === 'ready' ? ' active' : '') + '" data-act="bar-filter" data-f="ready">✓ Ready <span class="n">' + ready + '</span></button>' +
+    '<button class="chip green' + (f === 'ready' ? ' active' : '') + '" data-act="bar-filter" data-f="ready">Ready <span class="n">' + ready + '</span></button>' +
     styles.map(function (s) { return '<button class="chip' + (f === s ? ' active' : '') + '" data-act="bar-filter" data-f="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div>';
   var list = S.cocktails.filter(function (c) {
     if (!dishSearchMatch(c, q)) return false;
@@ -3663,7 +3663,7 @@ function renderBar() {
   sortDishes(list, 'best', avMap);
   html += '<div style="height:12px"></div>';
   html += list.length ? list.map(function (c) { return dishCardHtml(c, 'cocktail'); }).join('')
-    : '<div class="empty"><div class="e-ico">🔍</div><div class="e-t">No matches</div><p>Try a different search or filter.</p></div>';
+    : '<div class="empty"><div class="e-t">No matches</div><p>Try a different search or filter.</p></div>';
   body.innerHTML = html;
 }
 INPUTS['bar-search'] = debounce(function () { renderBar(); }, 100);
@@ -3857,7 +3857,7 @@ function openExpiredReview() {
 function expiredHtml() {
   var list = S.items.filter(function (i) { return i.expiry && daysUntil(i.expiry) < 0 && i.stock !== 'out'; })
     .sort(function (a, b) { return a.expiry.localeCompare(b.expiry); });
-  if (!list.length) return '<div class="empty" style="padding-top:20px"><div class="e-ico">✨</div><div class="e-t">All sorted</div><p>Nothing in the pantry is past its date.</p></div>';
+  if (!list.length) return '<div class="empty" style="padding-top:20px"><div class="e-t">All sorted</div><p>Nothing in the pantry is past its date.</p></div>';
   return '<p class="form-note" style="margin:0 0 10px">Toss it (marks it out and adds it to your list) or keep it (clears the date).</p>' + list.map(function (i) {
     return '<div class="row" style="padding-left:0"><div class="row-main" data-act="item-edit" data-id="' + i.id + '"><div class="row-title">' + esc(i.name) + '</div>' +
       '<div class="row-meta"><span class="tag exp urgent">' + esc(relDays(daysUntil(i.expiry))) + '</span><span>' + esc(i.qty || '') + '</span></div></div>' +
@@ -4034,7 +4034,7 @@ function categoriesHtml() {
     ? '<div class="banner gold"><div class="b-main"><div class="b-t">Auto-sort · ' + plural(changes.length, 'item') + ' look misfiled</div><div class="b-s">' +
       changes.slice(0, 4).map(function (c) { return esc(c.name) + ' → ' + esc(c.to); }).join('<br>') + (changes.length > 4 ? '<br>+' + (changes.length - 4) + ' more' : '') +
       '</div></div><button class="btn sm primary" data-act="cat-autosort">Re-sort</button></div>'
-    : '<div class="form-note" style="margin:0 0 12px">✓ Everything looks correctly filed.</div>';
+    : '<div class="form-note" style="margin:0 0 12px">Everything looks correctly filed.</div>';
   return auto +
     '<div class="label">Your categories <span class="hint">drag ≡ to reorder</span></div>' +
     '<div data-sortable="categories">' + S.categories.map(function (c) {
@@ -4125,29 +4125,29 @@ A['cat-delete'] = function () {
 // ═══════════════════════════════════════════════════════════════════
 var _installEvt = null;
 window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); _installEvt = e; });
-window.addEventListener('appinstalled', function () { _installEvt = null; toast('Pantry installed ✓'); });
+window.addEventListener('appinstalled', function () { _installEvt = null; toast('Pantry installed'); });
 function lastBackupText() {
   if (!S.lastBackupAt) return 'Never backed up';
   var d = Math.floor((Date.now() - S.lastBackupAt) / 86400000);
   return 'Last backup ' + (d === 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago');
 }
 function menuItem(act, ico, t, s, extra) {
-  return '<button class="menu-item" data-act="' + act + '"' + (extra || '') + '><span class="mi-ico">' + ico + '</span><span><span class="mi-t">' + t + '</span>' + (s ? '<span class="mi-s">' + s + '</span>' : '') + '</span><span class="mi-r">›</span></button>';
+  return '<button class="menu-item" data-act="' + act + '"' + (extra || '') + '><span><span class="mi-t">' + t + '</span>' + (s ? '<span class="mi-s">' + s + '</span>' : '') + '</span><span class="mi-r">›</span></button>';
 }
 A['open-menu'] = function () {
   var standalone = false;
   try { standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) {}
   var body = '<div class="menu-list">' +
-    menuItem('open-data', '💾', 'Backup, import &amp; export', esc(lastBackupText())) +
-    menuItem('bulk-open', '📋', 'Add many at once', 'Paste or type a list') +
-    menuItem('open-categories', '🏷', 'Categories', 'Rename, reorder, auto-sort') +
-    menuItem('planner-open', '📅', 'Meal planner', 'Plan the week, fill the list') +
-    menuItem('reminder-open', '🔔', 'Set a reminder', 'Calendar alert — e.g. defrost the chicken') +
+    menuItem('open-data', '', 'Backup, import &amp; export', esc(lastBackupText())) +
+    menuItem('bulk-open', '', 'Add many at once', 'Paste or type a list') +
+    menuItem('open-categories', '', 'Categories', 'Rename, reorder, auto-sort') +
+    menuItem('planner-open', '', 'Meal planner', 'Plan the week, fill the list') +
+    menuItem('reminder-open', '', 'Set a reminder', 'Calendar alert — e.g. defrost the chicken') +
     '<div class="menu-sep"></div>' +
-    menuItem('open-guide', '📖', 'Kami Notes', 'How everything works') +
-    (!IS_NATIVE && !standalone && _installEvt ? menuItem('install-app', '⬇', 'Install app', 'Add Pantry to your home screen') : '') +
+    menuItem('open-guide', '', 'Kami Notes', 'How everything works') +
+    (!IS_NATIVE && !standalone && _installEvt ? menuItem('install-app', '', 'Install app', 'Add Pantry to your home screen') : '') +
     '</div><div class="form-note" style="text-align:center;margin-top:14px">Pantry ' + APP_VERSION + ' · ' +
-    (storageHealth.idb || storageHealth.ls ? 'saved on this device ✓' : 'storage unavailable') + '</div>';
+    (storageHealth.idb || storageHealth.ls ? 'saved on this device' : 'storage unavailable') + '</div>';
   openSheet({ id: 'menu', title: 'Menu', body: body, menu: true });
 };
 A['install-app'] = function () {
@@ -4160,7 +4160,7 @@ A['open-guide'] = function () {
   openSheet({
     id: 'guide', title: 'Kami Notes', subtitle: 'a little guide',
     body:
-      sec('Pantry', 'Everything you have, grouped by category or location (⇅ to switch). Tap the stock pill to cycle <b>Good → Low → Out</b>. Out items go straight onto the shopping list. <b>+</b> adds anything to the list. Swipe left to delete — there’s always an Undo. Search doubles as quick-add: type a name and hit enter.') +
+      sec('Pantry', 'Everything you have, grouped by category or location (tap Group to switch). Tap the stock pill to cycle <b>Good → Low → Out</b>. Out items go straight onto the shopping list. <b>+</b> adds anything to the list. Swipe left to delete — there’s always an Undo. Search doubles as quick-add: type a name and hit enter.') +
       sec('Shopping list', 'Type “2 milk” or “eggs x12” and hit enter. Items are grouped by aisle. Tick things off as you shop, then tap <b>Done shopping</b> — everything ticked goes back into the pantry at full stock, with its usual quantity. <b>Maybe</b> keeps treats separate. Share sends the list as text.') +
       sec('Recipes', 'Each recipe knows what you have. <b>Ready</b> means everything’s in. <b>+ List</b> adds only what’s missing. <b>Cook</b> opens step-by-step mode with timers and keeps the screen on. <b>Cooked</b> subtracts what you used — “500g” minus “320g” leaves “180g”, and anything that runs out lands on the list.') +
       sec('Meal planner', 'Plan breakfast, lunch and dinner for any week. Leftovers link to the meal they came from. The shopping list offers to add what the next 7 days need. Today’s meals show at the top of the pantry.') +
@@ -4193,7 +4193,7 @@ A['reminder-open'] = function () {
     .slice(0, 3).forEach(function (i) { ideas.push('Defrost ' + i.name); });
   var def = quick.find(function (q) { return q.l === 'Tomorrow 9am'; }).d;
   openSheet({
-    id: 'reminder', title: '🔔 Set a reminder',
+    id: 'reminder', title: 'Set a reminder',
     body: '<div class="field"><label class="label" for="rm-title">What do you need to do?</label><input class="input" id="rm-title" placeholder="e.g. Take the chicken out of the freezer" enterkeyhint="done">' +
         (ideas.length ? '<div class="quick-chips">' + ideas.slice(0, 4).map(function (t) { return '<button type="button" data-act="rm-idea" data-t="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '') + '</div>' +
       '<div class="grid2"><div class="field"><label class="label" for="rm-date">Date</label><input type="date" class="input" id="rm-date" value="' + ymd(def) + '"></div>' +
@@ -4227,7 +4227,7 @@ A['rm-save'] = function () {
   saveFile(fname, ics, 'text/calendar', 'download').then(function (r) {
     if (r === 'failed') { toast('Could not create the calendar file'); return; }
     closeSheet('reminder');
-    toast(r === 'copied' ? 'Copied — paste into your calendar' : '📅 Calendar file ready — open it to add');
+    toast(r === 'copied' ? 'Copied — paste into your calendar' : 'Calendar file ready — open it to add');
   });
 };
 
@@ -4252,21 +4252,21 @@ function dataSheetHtml() {
       '<div class="kv"><span>Recipes · Cocktails</span><b>' + S.recipes.length + ' · ' + S.cocktails.length + '</b></div>' +
       '<div class="kv"><span>Shopping list</span><b>' + S.shopList.length + '</b></div>' +
       '<div class="kv"><span>Meal-plan weeks</span><b>' + weeks + '</b></div>' +
-      '<div class="kv"><span>On this device</span><b style="color:' + (storageHealth.idb || storageHealth.ls ? 'var(--green)' : 'var(--danger)') + '">' + (storageHealth.idb || storageHealth.ls ? 'Saved ✓' : 'Not saving') + '</b></div>' +
+      '<div class="kv"><span>On this device</span><b style="color:' + (storageHealth.idb || storageHealth.ls ? 'var(--green)' : 'var(--danger)') + '">' + (storageHealth.idb || storageHealth.ls ? 'Saved' : 'Not saving') + '</b></div>' +
       '<div class="kv"><span>Backup</span><b>' + esc(lastBackupText()) + '</b></div>' +
     '</div>' +
     '<div class="label" style="margin-top:18px">Back up</div>' +
-    '<div class="mini-actions"><button class="btn primary" data-act="backup-download">⬇ Download backup</button>' +
+    '<div class="mini-actions"><button class="btn primary" data-act="backup-download">Download backup</button>' +
       ((canShareFiles() || IS_NATIVE) ? '<button class="btn" data-act="backup-share">Share…</button>' : '') + '</div>' +
     '<p class="form-note">One file with everything — pantry, list, recipes, cocktails, categories and meal plans. Keep it somewhere safe (Drive, email, Files).</p>' +
     '<div class="label" style="margin-top:18px">Import</div>' +
-    '<div class="mini-actions"><button class="btn" data-act="import-file">📂 Choose file</button><button class="btn" data-act="import-paste">Paste text</button></div>' +
+    '<div class="mini-actions"><button class="btn" data-act="import-file">Choose file</button><button class="btn" data-act="import-paste">Paste text</button></div>' +
     '<p class="form-note">Takes a Pantry backup (.json), a spreadsheet (.csv) or a plain list (.txt). You’ll see a preview before anything changes.</p>' +
     '<div class="label" style="margin-top:18px">Export</div>' +
     '<div class="menu-list">' +
-      menuItem('export-csv', '📊', 'Pantry as spreadsheet', 'CSV — opens in Excel, Sheets, Numbers') +
-      menuItem('export-list', '🛒', 'Shopping list as text', 'Share or copy') +
-      menuItem('export-recipes', '📖', 'Recipes as text', 'Printable, readable anywhere') +
+      menuItem('export-csv', '', 'Pantry as spreadsheet', 'CSV — opens in Excel, Sheets, Numbers') +
+      menuItem('export-list', '', 'Shopping list as text', 'Share or copy') +
+      menuItem('export-recipes', '', 'Recipes as text', 'Printable, readable anywhere') +
     '</div>' +
     '<div class="label" style="margin-top:18px">Start over</div>' +
     '<div class="mini-actions"><button class="btn danger" data-act="clear-list">Clear list</button><button class="btn danger" data-act="reset-all">Reset app</button></div>' +
@@ -4279,8 +4279,8 @@ function markBackedUp() {
   commit();
 }
 function backupOutcome(r) {
-  if (r === 'downloaded') { markBackedUp(); toast('Backup saved to Downloads ✓'); }
-  else if (r === 'shared') { markBackedUp(); toast('Backup shared ✓'); }
+  if (r === 'downloaded') { markBackedUp(); toast('Backup saved to Downloads'); }
+  else if (r === 'shared') { markBackedUp(); toast('Backup shared'); }
   else if (r === 'copied') { markBackedUp(); toast('Backup copied to clipboard — paste it somewhere safe'); }
   else if (r === 'failed') toast('Could not save the backup — try Share instead');
 }
@@ -4300,7 +4300,7 @@ function pantryCsv() {
 A['export-csv'] = function () {
   if (!S.items.length) { toast('Your pantry is empty'); return; }
   saveFile('pantry-' + fileDate() + '.csv', pantryCsv(), 'text/csv', canShareFiles() ? 'share' : 'download').then(function (r) {
-    if (r === 'downloaded') toast('Spreadsheet saved to Downloads ✓');
+    if (r === 'downloaded') toast('Spreadsheet saved to Downloads');
     else if (r === 'copied') toast('Copied — paste into a spreadsheet');
     else if (r === 'failed') toast('Could not export');
   });
@@ -4327,7 +4327,7 @@ function recipesText() {
 A['export-recipes'] = function () {
   if (!S.recipes.length && !S.cocktails.length) { toast('No recipes yet'); return; }
   saveFile('pantry-recipes-' + fileDate() + '.txt', recipesText(), 'text/plain', canShareFiles() ? 'share' : 'download').then(function (r) {
-    if (r === 'downloaded') toast('Recipes saved to Downloads ✓');
+    if (r === 'downloaded') toast('Recipes saved to Downloads');
     else if (r === 'copied') toast('Recipes copied to clipboard');
   });
 };
@@ -4611,7 +4611,7 @@ function dishDetailHtml(kind, d, scale) {
   if (d.desc) html += '<p style="color:var(--text2);font-size:14.5px;line-height:1.55;margin-bottom:12px">' + esc(d.desc) + '</p>';
   if (av.total) {
     html += av.ready
-      ? '<div class="status-bar ok">✓ ' + (kind === 'cocktail' ? 'Fully stocked — ready to pour' : 'You have everything — ready to cook') + '</div>'
+      ? '<div class="status-bar ok">' + (kind === 'cocktail' ? 'Fully stocked — ready to pour' : 'You have everything — ready to cook') + '</div>'
       : '<div class="status-bar miss">Missing ' + plural(av.missing.length, 'ingredient') + '</div>';
   }
   if (bs && kind === 'recipe') {
@@ -4631,7 +4631,7 @@ function dishDetailHtml(kind, d, scale) {
     return '<div class="ing-row"><span class="ing-st ' + cls + '">' + sym + '</span>' +
       '<div class="ing-name">' + esc(ing.name) + '<small>' + esc(ingStatusLine(st, ing.name)) + '</small></div>' +
       '<span class="ing-qty">' + esc(scaleQty(ing.qty, scale)) + '</span>' +
-      (showBtn ? '<button class="ing-add' + (on ? ' on' : '') + '" data-act="ing-list-toggle" data-kind="' + kind + '" data-id="' + d.id + '" data-i="' + i + '">' + (on ? '✓ listed' : '+ list') + '</button>' : '') + '</div>';
+      (showBtn ? '<button class="ing-add' + (on ? ' on' : '') + '" data-act="ing-list-toggle" data-kind="' + kind + '" data-id="' + d.id + '" data-i="' + i + '">' + (on ? 'Listed' : '+ List') + '</button>' : '') + '</div>';
   }).join('') || '<p class="form-note">No ingredients yet.</p>';
   if (d.steps.length) {
     html += '<div class="d-label">' + (kind === 'cocktail' ? 'Method' : 'Method') + '</div>' + d.steps.map(function (s, i) {
@@ -4647,8 +4647,8 @@ function openDishDetail(kind, id) {
   if (!d) { toast('That ' + kind + ' no longer exists'); return; }
   var sid = 'detail';
   var foot = kind === 'cocktail'
-    ? '<button class="btn" data-act="dish-list" data-kind="cocktail" data-id="' + d.id + '">+ Missing to list</button><button class="btn primary" data-act="dish-made" data-kind="cocktail" data-id="' + d.id + '">✓ Made it</button>'
-    : '<button class="btn" data-act="dish-made" data-kind="recipe" data-id="' + d.id + '">✓ Cooked</button><button class="btn primary" data-act="recipe-cook" data-id="' + d.id + '">🍳 Start cooking</button>';
+    ? '<button class="btn" data-act="dish-list" data-kind="cocktail" data-id="' + d.id + '">+ Missing to list</button><button class="btn primary" data-act="dish-made" data-kind="cocktail" data-id="' + d.id + '">Made it</button>'
+    : '<button class="btn" data-act="dish-made" data-kind="recipe" data-id="' + d.id + '">Cooked</button><button class="btn primary" data-act="recipe-cook" data-id="' + d.id + '">Start cooking</button>';
   openSheet({
     id: sid, title: esc(d.name), full: false, cls: 'tall',
     headExtra: '<button class="icon-btn sm" data-act="dish-edit" data-kind="' + kind + '" data-id="' + d.id + '">Edit</button><button class="icon-btn sm round" data-act="dish-more" data-kind="' + kind + '" data-id="' + d.id + '" aria-label="More">⋯</button>',
@@ -4707,12 +4707,12 @@ A['dish-more'] = function (el) {
   openSheet({
     id: 'dishmore', title: esc(d.name), menu: true,
     body: '<div class="menu-list">' +
-      menuItem('dish-edit', '✏️', 'Edit', '', attrs) +
-      (kind === 'recipe' ? menuItem('dish-plan', '📅', 'Add to meal plan', 'Pick a day', attrs) : '') +
-      menuItem('dish-share', '🔗', 'Share link', 'Send it to someone', attrs) +
-      menuItem('dish-dup', '⧉', 'Duplicate', 'Make a variation', attrs) +
+      menuItem('dish-edit', '', 'Edit', '', attrs) +
+      (kind === 'recipe' ? menuItem('dish-plan', '', 'Add to meal plan', 'Pick a day', attrs) : '') +
+      menuItem('dish-share', '', 'Share link', 'Send it to someone', attrs) +
+      menuItem('dish-dup', '', 'Duplicate', 'Make a variation', attrs) +
       '<div class="menu-sep"></div>' +
-      '<button class="menu-item danger" data-act="dish-delete"' + attrs + '><span class="mi-ico">🗑</span><span><span class="mi-t">Delete</span></span></button>' +
+      '<button class="menu-item danger" data-act="dish-delete"' + attrs + '><span><span class="mi-t">Delete</span></span></button>' +
       '</div>'
   });
 };
@@ -4972,7 +4972,7 @@ function openMadeSheet(kind, id, scale) {
   scale = scale || 1;
   var rows = madeRows(d, scale);
   openSheet({
-    id: 'made', title: (kind === 'cocktail' ? '🍸 Made: ' : '✓ Cooked: ') + esc(d.name),
+    id: 'made', title: (kind === 'cocktail' ? 'Made: ' : 'Cooked: ') + esc(d.name),
     body: rows.length ? madeHtml(rows) : '<p class="form-note">This ' + kind + ' has no ingredients to take out of the pantry.</p>',
     foot: '<button class="btn" data-act="sheet-close">Cancel</button><button class="btn green" data-act="made-confirm">' + (kind === 'cocktail' ? 'Cheers!' : 'Done — update pantry') + '</button>',
     data: { kind: kind, id: d.id, rows: rows, scale: scale }
@@ -5065,7 +5065,7 @@ function renderCooking(first) {
   var bs = baseServes(r);
   var n = r.steps.length;
   var body = $('.cook-body', el), keepTop = body ? body.scrollTop : 0;
-  var html = '<div class="cook-head"><h2>🍳 ' + esc(r.name) + '</h2><button class="icon-btn sm" data-act="cook-exit">✕ Exit</button></div>';
+  var html = '<div class="cook-head"><h2>' + esc(r.name) + '</h2><button class="icon-btn sm" data-act="cook-exit">Exit</button></div>';
   if (n) html += '<div class="cook-progress">' + r.steps.map(function (s, i) { return '<span class="' + (i < _cook.step ? 'done' : i === _cook.step ? 'cur' : '') + '"></span>'; }).join('') + '</div>';
   html += '<div class="cook-body">';
   if (bs) html += '<div class="d-label" style="margin-top:0">Servings<span class="stepper"><button data-act="cook-scale" data-d="-1" aria-label="Fewer">−</button><span>' + fmtNum(Math.round(bs * _cook.scale * 10) / 10) + '</span><button data-act="cook-scale" data-d="1" aria-label="More">+</button></span></div>';
@@ -5082,9 +5082,9 @@ function renderCooking(first) {
     if (secs && i === _cook.step || t) {
       var left = t ? cookTimerLeft(t) : secs;
       var done = t && t.done;
-      timer = '<div class="cook-timer"><span class="tm' + (done ? ' done' : '') + '" id="ctm-' + i + '">' + (done ? 'Done ✓' : fmtClock(left)) + '</span>' +
+      timer = '<div class="cook-timer"><span class="tm' + (done ? ' done' : '') + '" id="ctm-' + i + '">' + (done ? 'Done' : fmtClock(left)) + '</span>' +
         (done ? '<button class="btn sm" data-act="cook-timer-reset" data-i="' + i + '">Again</button>'
-          : '<button class="btn sm ' + (t && t.running ? '' : 'primary') + '" data-act="cook-timer" data-i="' + i + '">' + (t && t.running ? 'Pause' : t ? 'Resume' : '▶ Start ' + (secs >= 60 ? Math.round(secs / 60) + ' min' : secs + 's') + ' timer') + '</button>' +
+          : '<button class="btn sm ' + (t && t.running ? '' : 'primary') + '" data-act="cook-timer" data-i="' + i + '">' + (t && t.running ? 'Pause' : t ? 'Resume' : 'Start ' + (secs >= 60 ? Math.round(secs / 60) + ' min' : secs + 's') + ' timer') + '</button>' +
             (t ? '<button class="btn sm ghost" data-act="cook-timer-reset" data-i="' + i + '">Reset</button>' : '')) + '</div>';
     }
     var stepIngs = r.ingredients.filter(function (ing) {
@@ -5099,7 +5099,7 @@ function renderCooking(first) {
   var last = _cook.step >= n - 1;
   var anyDone = Object.keys(_cook.timers).some(function (k) { return _cook.timers[k].done && +k === _cook.step; });
   html += '<div class="cook-nav">' + (_cook.step > 0 ? '<button class="btn" data-act="cook-nav" data-d="-1">← Back</button>' : '<button class="btn ghost" data-act="cook-exit">Exit</button>') +
-    (last ? '<button class="btn green" data-act="cook-done">✓ Done cooking</button>' : '<button class="btn primary' + (anyDone ? ' pulse' : '') + '" data-act="cook-nav" data-d="1">Next step →</button>') + '</div>';
+    (last ? '<button class="btn green" data-act="cook-done">Done cooking</button>' : '<button class="btn primary' + (anyDone ? ' pulse' : '') + '" data-act="cook-nav" data-d="1">Next step →</button>') + '</div>';
   el.innerHTML = html;
   var nb = $('.cook-body', el);
   if (first || !body) { var cur = byId('cst-' + _cook.step); if (cur && _cook.step > 0) cur.scrollIntoView({ block: 'center' }); }
@@ -5121,7 +5121,7 @@ function cookTickFn() {
     var left = cookTimerLeft(t);
     var el = byId('ctm-' + k);
     if (el) el.textContent = fmtClock(left);
-    if (left <= 0) { t.running = false; t.done = true; t.left = 0; beep(4); toast('⏱ Step ' + (+k + 1) + ' timer done'); needRender = true; }
+    if (left <= 0) { t.running = false; t.done = true; t.left = 0; beep(4); toast('Step ' + (+k + 1) + ' timer done'); needRender = true; }
   });
   if (needRender) renderCooking();
   ensureCookTick();
@@ -5184,13 +5184,13 @@ function slotHtml(date, k) {
   var inner;
   if (v === 'leftover') {
     var src = leftoverSource(date);
-    inner = '<div class="sv lo" data-act="planner-slot" data-date="' + ds + '" data-slot="' + k + '"><div class="nm">♻️ Leftovers</div><div class="mt">' + (src ? esc(src.recipe.name) : 'from earlier') + '</div></div>';
+    inner = '<div class="sv lo" data-act="planner-slot" data-date="' + ds + '" data-slot="' + k + '"><div class="nm">Leftovers</div><div class="mt">' + (src ? esc(src.recipe.name) : 'from earlier') + '</div></div>';
   } else if (v) {
     var r = recipeById(v);
     if (r) {
       var av = availability(r);
       inner = '<div class="sv" data-act="planner-slot" data-date="' + ds + '" data-slot="' + k + '"><div class="nm">' + esc(r.name) + '</div>' +
-        '<div class="mt' + (av.missing.length ? ' warn' : '') + '">' + [fmtTime(r.time), av.missing.length ? '⚠ ' + av.missing.length + ' missing' : '✓ ready'].filter(Boolean).map(esc).join(' · ') + '</div></div>';
+        '<div class="mt' + (av.missing.length ? ' warn' : '') + '">' + [fmtTime(r.time), av.missing.length ? av.missing.length + ' missing' : 'ready'].filter(Boolean).map(esc).join(' · ') + '</div></div>';
     } else inner = '<div class="sv blank" data-act="planner-slot" data-date="' + ds + '" data-slot="' + k + '"><div class="nm">(deleted recipe)</div></div>';
   } else {
     inner = '<div class="sv blank" data-act="planner-slot" data-date="' + ds + '" data-slot="' + k + '"><div class="nm">+ Add</div></div>';
@@ -5217,17 +5217,17 @@ function plannerHtml(off) {
     if (ti > 0) html += '<details class="earlier"><summary>Earlier this week (' + ti + ' day' + (ti > 1 ? 's' : '') + ') ▾</summary>' + days.slice(0, ti).map(dayCardHtml).join('') + '</details>';
   } else days.forEach(function (d) { html += dayCardHtml(d); });
   var stats = plannerStats(off);
-  if (stats.length) html += '<div class="d-label">Stats</div>' + stats.map(function (s) { return '<div class="stat-pill"><span>' + s.icon + '</span><span>' + s.text + '</span></div>'; }).join('');
+  if (stats.length) html += '<div class="d-label">Stats</div>' + stats.map(function (s) { return '<div class="stat-pill"><span>' + s.text + '</span></div>'; }).join('');
   return html;
 }
 function plannerFoot(off) {
   var lastWk = S.mealPlan[weekKey(off - 1)];
-  return (lastWk ? '<button class="btn" data-act="planner-copy">↩ Copy last week</button>' : '') +
-    '<button class="btn primary" data-act="planner-shop">🛒 Add missing to list</button>';
+  return (lastWk ? '<button class="btn" data-act="planner-copy">Copy last week</button>' : '') +
+    '<button class="btn primary" data-act="planner-shop">Add missing to list</button>';
 }
 A['planner-open'] = function () {
   openSheet({
-    id: 'planner', title: '📅 Meal planner', full: true, body: plannerHtml(0), foot: plannerFoot(0), data: { off: 0 },
+    id: 'planner', title: 'Meal planner', full: true, body: plannerHtml(0), foot: plannerFoot(0), data: { off: 0 },
     refresh: function (w, en) {
       var b = $('.sheet-body', w), top = b.scrollTop;
       var open = $('details.earlier', w) && $('details.earlier', w).open;
@@ -5272,7 +5272,7 @@ A['planner-shop'] = function () {
     });
   }
   if (!recipes) { toast(off < 0 ? 'That week is in the past' : 'Nothing planned from today onwards'); return; }
-  commit({ toast: added ? plural(added, 'item') + ' added to your list' : 'You have everything you need ✓', before: added ? before : null });
+  commit({ toast: added ? plural(added, 'item') + ' added to your list' : 'You have everything you need', before: added ? before : null });
 };
 function plannerStats(off) {
   var stats = [], counts = {}, lastWeek = {}, dayCounts = {};
@@ -5288,19 +5288,19 @@ function plannerStats(off) {
     });
   });
   var ids = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
-  if (ids.length && counts[ids[0]] > 1) stats.push({ icon: '🏆', text: '<b>' + esc(recipeById(ids[0]).name) + '</b> is your most planned meal (' + counts[ids[0]] + ' times)' });
+  if (ids.length && counts[ids[0]] > 1) stats.push({ text: '<b>' + esc(recipeById(ids[0]).name) + '</b> is your most planned meal (' + counts[ids[0]] + ' times)' });
   DAYS.forEach(function (dk) {
     var dc = dayCounts[dk]; if (!dc) return;
     var top = Object.keys(dc).sort(function (a, b) { return dc[b] - dc[a]; })[0];
-    if (dc[top] >= 3) stats.push({ icon: '📅', text: 'You often have <b>' + esc(recipeById(top).name) + '</b> on ' + DAY_LABEL[dk] + 's' });
+    if (dc[top] >= 3) stats.push({ text: 'You often have <b>' + esc(recipeById(top).name) + '</b> on ' + DAY_LABEL[dk] + 's' });
   });
   var recent = {};
   for (var i = 0; i <= 3; i++) { var w = S.mealPlan[weekKey(-i)] || {}; Object.keys(w).forEach(function (dk) { ['b', 'l', 'd'].forEach(function (k) { if (w[dk][k]) recent[w[dk][k]] = 1; }); }); }
   var forgotten = ids.filter(function (id) { return !recent[id]; });
-  if (forgotten.length) stats.push({ icon: '😴', text: 'Haven’t had <b>' + esc(recipeById(forgotten[0]).name) + '</b> in a while' });
+  if (forgotten.length) stats.push({ text: 'Haven’t had <b>' + esc(recipeById(forgotten[0]).name) + '</b> in a while' });
   var wk = S.mealPlan[weekKey(off)] || {}, n = 0, uniqR = {};
   Object.keys(wk).forEach(function (dk) { ['b', 'l', 'd'].forEach(function (k) { var v = wk[dk][k]; if (v) { n++; if (v !== 'leftover') uniqR[v] = 1; } }); });
-  if (n) stats.push({ icon: '🗓', text: plural(Object.keys(uniqR).length, 'recipe') + ' across ' + plural(n, 'meal') + ' this week' });
+  if (n) stats.push({ text: plural(Object.keys(uniqR).length, 'recipe') + ' across ' + plural(n, 'meal') + ' this week' });
   return stats.slice(0, 4);
 }
 
@@ -5324,7 +5324,7 @@ function renderSlotPick() {
       var p = planFor(addDays(date, -i)); if (!p) continue;
       var v = p.d || p.l || p.b;
       if (v && v !== 'leftover' && recipeById(v)) {
-        html += '<div class="pick-item lo" data-act="sp-pick" data-v="leftover"><span class="pi-ico">♻️</span><div><div class="pi-t">Leftovers</div><div class="pi-s ok">' + esc(recipeById(v).name) + ' · from ' + (i === 1 ? 'yesterday' : i + ' days ago') + ' — no shopping</div></div></div>';
+        html += '<div class="pick-item lo" data-act="sp-pick" data-v="leftover"><div><div class="pi-t">Leftovers</div><div class="pi-s ok">' + esc(recipeById(v).name) + ' · from ' + (i === 1 ? 'yesterday' : i + ' days ago') + ' — no shopping</div></div></div>';
         break;
       }
     }
@@ -5340,8 +5340,8 @@ function renderSlotPick() {
   }).sort(function (a, b) { return b.exp - a.exp || a.av.missing.length - b.av.missing.length || a.r.name.localeCompare(b.r.name); });
   html += scored.map(function (s) {
     var line = s.exp ? '<div class="pi-s warn">Uses ' + plural(s.exp, 'item') + ' expiring ' + (s.soon === 0 ? 'today' : 'within ' + s.soon + 'd') + '</div>'
-      : s.av.ready ? '<div class="pi-s ok">✓ Can make now</div>' : '<div class="pi-s">' + s.av.missing.length + ' missing</div>';
-    return '<div class="pick-item" data-act="sp-pick" data-v="' + s.r.id + '"><span class="pi-ico">🍽</span><div style="min-width:0"><div class="pi-t">' + esc(s.r.name) + '</div>' +
+      : s.av.ready ? '<div class="pi-s ok">Can make now</div>' : '<div class="pi-s">' + s.av.missing.length + ' missing</div>';
+    return '<div class="pick-item" data-act="sp-pick" data-v="' + s.r.id + '"><div style="min-width:0"><div class="pi-t">' + esc(s.r.name) + '</div>' +
       '<div class="pi-s">' + esc([s.r.cuisine, fmtTime(s.r.time), s.r.mealType].filter(Boolean).join(' · ')) + '</div>' + line + '</div></div>';
   }).join('');
   if (!scored.length) html += '<div class="empty" style="padding:20px"><p>' + (S.recipes.length ? 'No recipes match.' : 'No recipes yet.') + '</p></div>';
@@ -5386,7 +5386,7 @@ function timerTick() {
   if (_timer.running && !_timer.up && timerSecs() <= 0) {
     _timer.running = false; _timer.left = 0; _timer.done = true; saveTimer();
     beep(5);
-    toast('⏱ Time’s up!', { ms: 8000, action: 'OK', onAction: function () { A['timer-reset'](); } });
+    toast('Time’s up!', { ms: 8000, action: 'OK', onAction: function () { A['timer-reset'](); } });
     timerLoop();
   }
   updateTimerUi();
@@ -5401,7 +5401,7 @@ function updateTimerUi() {
     byId('floatTimerText').textContent = _timer.done ? 'Done!' : fmtClock(s);
   }
   var tb = byId('timerToolBtn');
-  if (tb) { tb.classList.toggle('live', _timer.running || _timer.done); tb.textContent = _timer.running || _timer.done ? '⏱ ' + (_timer.done ? 'Done!' : fmtClock(s)) : '⏱ Timer'; }
+  if (tb) { tb.classList.toggle('live', _timer.running || _timer.done); tb.textContent = _timer.running || _timer.done ? 'Timer ' + (_timer.done ? 'done' : fmtClock(s)) : 'Timer'; }
   var big = byId('tm-big');
   if (big) { big.textContent = _timer.done ? 'Done!' : fmtClock(s); big.classList.toggle('done', _timer.done); }
   var go = byId('tm-go');
@@ -5410,7 +5410,7 @@ function updateTimerUi() {
 }
 A['timer-open'] = function () {
   openSheet({
-    id: 'timer', title: '⏱ Kitchen timer',
+    id: 'timer', title: 'Kitchen timer',
     body: '<div class="big-time" id="tm-big">00:00</div>' +
       '<div class="presets">' + [1, 3, 5, 10, 15, 20, 30, 45].map(function (m) { return '<button data-act="timer-preset" data-m="' + m + '">' + m + ' min</button>'; }).join('') + '</div>' +
       '<div class="btn-row" style="margin-bottom:10px"><button class="btn" data-act="timer-adj" data-m="-1">−1 min</button><button class="btn" data-act="timer-adj" data-m="1">+1 min</button><button class="btn" data-act="timer-adj" data-m="5">+5 min</button></div>' +
@@ -5467,7 +5467,7 @@ function convertValue(key, amt) {
 A['convert-open'] = function () {
   var last = UI.convKey || 'cup_ml';
   openSheet({
-    id: 'convert', title: '⇄ Convert',
+    id: 'convert', title: 'Convert',
     body: '<div class="grid2"><div class="field"><label class="label" for="cv-amt">Amount</label><input class="input" id="cv-amt" type="number" step="any" inputmode="decimal" placeholder="1" data-input="convert" value="1"></div>' +
       '<div class="field"><label class="label" for="cv-key">Convert</label><select class="select" id="cv-key" data-input="convert">' + CONVERSIONS.map(function (g) {
         return '<optgroup label="' + g[0] + '">' + g[1].map(function (c) { return '<option value="' + c[0] + '"' + (c[0] === last ? ' selected' : '') + '>' + esc(c[1]) + '</option>'; }).join('') + '</optgroup>';
@@ -5591,7 +5591,7 @@ A['dish-share'] = function (el) {
 };
 A['share-copy'] = function () {
   var en = sheetEntry('share'); if (!en || !en.data.url) return;
-  copyText(en.data.url).then(function (ok) { toast(ok ? 'Link copied ✓' : 'Could not copy'); });
+  copyText(en.data.url).then(function (ok) { toast(ok ? 'Link copied' : 'Could not copy'); });
 };
 A['share-send'] = function () {
   var en = sheetEntry('share'); if (!en || !en.data.url) return;
@@ -5608,7 +5608,7 @@ function previewSharedDish(payload) {
   var exists = list.some(function (x) { return x.name.toLowerCase() === d.name.toLowerCase(); });
   _pendingShare = { kind: kind, d: d };
   openSheet({
-    id: 'incoming', title: (kind === 'cocktail' ? '🍸 ' : '🍳 ') + esc(d.name), subtitle: 'Shared ' + kind,
+    id: 'incoming', title: esc(d.name), subtitle: 'Shared ' + kind,
     body: (d.desc ? '<p style="color:var(--text2);margin-bottom:10px">' + esc(d.desc) + '</p>' : '') +
       '<div class="tags" style="margin-bottom:12px">' + dishTags(d, kind) + '</div>' +
       '<div class="d-label">Ingredients</div>' + d.ingredients.map(function (i) { return '<div class="kv"><span>' + esc(i.name) + '</span><b>' + esc(i.qty) + '</b></div>'; }).join('') +
@@ -5626,7 +5626,7 @@ A['incoming-add'] = function () {
   _pendingShare = null;
   closeSheet('incoming');
   switchTab(p.kind === 'cocktail' ? 'bar' : 'recipes');
-  commit({ toast: d.name + ' added ✓', before: before });
+  commit({ toast: d.name + ' added', before: before });
 };
 function handleShareParam(enc) {
   decodePayload(enc).then(function (payload) {
